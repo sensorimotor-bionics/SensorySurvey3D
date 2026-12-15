@@ -15,9 +15,9 @@ clear all;
 close all;
 
 % Where to get extracted files
-input_directory = fullfile(ProjPath, 'SurveyRawData_2607');
+input_directory = fullfile(ProjPath, 'SurveyRawData_2701');
 % Where to store processed files
-output_directory = fullfile(ProjPath,'SurveyProcessedData_2607');
+output_directory = fullfile(ProjPath,'SurveyProcessedData_2701');
 
 subject_list = {'BCI02', 'BCI03'};
 
@@ -45,10 +45,10 @@ data = convertMaps(data,conversionMatrix,modelIn,modelOut);
 %% Consolidate electrodes (with model and within date range)
 
 % Earliest date to consolidate 'uuuu-MM-dd')
-earliest = '2025-11-01';
+earliest = '2026-07-01';
 earliest = datetime(earliest, 'Format', 'uuuu-MM-dd'); 
 % Latest date to consolidate 'uuuu-MM-dd')
-latest = '2026-07-01';
+latest = '2026-12-15';
 latest = datetime(latest, 'Format', 'uuuu-MM-dd'); 
 
 consolidateModel = 'default_hand_r_vertical_high_res.glb';
@@ -95,8 +95,8 @@ end
 %% Launch Annotation Viewers for each particpant
 
 type = 'ar';
-mode = 'freq';
+mode = 'bin';
 
 for s = 1:length(subject_list)
-    launch_annotation_viewers(subject_list{s},consElec,"hand_landmarks",type,mode);
+    launch_annotation_viewers(subject_list{s},allConsElec,"hand_landmarks",type,mode);
 end
